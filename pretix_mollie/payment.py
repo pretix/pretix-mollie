@@ -555,6 +555,14 @@ class MollieSettingsHolder(BasePaymentProvider):
                         required=True,
                     ),
                 ),
+                (
+                    "method_vipps",
+                    forms.BooleanField(
+                        label=_("Vipps"),
+                        disabled=self.event.currency != 'NOK',
+                        required=False,
+                    )
+                ),
             ]
             + list(super().settings_form_fields.items())
         )
@@ -1126,7 +1134,7 @@ class MollieBanktransfer(MolliePaymentMethod):
     def _validate_due_date(self, due_date):
         """
         Validate and constrain dueDate according to Mollie requirements.
-        
+
         The minimum date is tomorrow, and the maximum date is 100 days after tomorrow.
         If the date is outside these bounds, it will be adjusted.
         """
@@ -1478,3 +1486,9 @@ class MollieWero(MolliePaymentMethod):
     method = "wero"
     public_name = _("WERO")
     verbose_name = _("WERO via Mollie")
+
+
+class MollieVipps(MolliePaymentMethod):
+    method = "Vipps"
+    public_name = _("Vipps")
+    verbose_name = _("Vipps via Mollie")
